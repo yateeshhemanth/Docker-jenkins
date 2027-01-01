@@ -33,7 +33,7 @@ jobs:
           python myapp/hello.py --name=Brad
 
       - name: Sample app tests
-        run: pytest -q
+        run: python -m pytest -q
 
   image:
     runs-on: ubuntu-latest
