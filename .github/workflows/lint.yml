@@ -15,10 +15,10 @@ jobs:
         with:
           python-version: "3.12"
 
-      - run: pip install ruff
+      - run: pip install ruff pytest
 
       - name: ruff
-        run: ruff check --isolated --select F,E9 helloworld.py myapp/hello.py
+        run: ruff check --isolated --select F,E9 helloworld.py myapp/hello.py tests
 
       - name: hadolint
         uses: hadolint/hadolint-action@v3.1.0
@@ -31,3 +31,14 @@ jobs:
           pip install -r myapp/requirements.txt
           python myapp/hello.py
           python myapp/hello.py --name=Brad
+
+      - name: Sample app tests
+        run: pytest -q
+
+  image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build the image and check Jenkins starts
+        run: bash tests/smoke_image.sh
