@@ -46,11 +46,22 @@ To try the app without Jenkins:
 make app
 ```
 
+## Tests
+
+```bash
+pip install -r myapp/requirements.txt pytest
+pytest -q                      # checks the greetings from myapp/hello.py
+bash tests/smoke_image.sh      # builds the image, starts Jenkins and checks it answers on :8080
+```
+
+CI runs both.
+
 ## Notes
 
 - `fire==0.4.0` imports the `pipes` module, which was removed in Python 3.13. Use Python 3.12 or older for the agent, or bump `fire`.
 - The pipeline calls `pip`, not `pip3`. On agents where `pip` isn't on PATH the Build stage fails.
 - Polling SCM every minute is fine for a demo but noisy on a real repo. A webhook would be better.
+- The image stopped building in 2026. `security.debian.org` no longer has the bullseye package versions the base image asks for, and the plugin install pulled dependency versions that need a newer Jenkins. The Dockerfile now installs from `archive.debian.org` and passes `--latest false` to `jenkins-plugin-cli`, so dependencies stay at versions that work with 2.332.3.
 - The old README had steps for letting Jenkins reach Docker through a socat container and the host socket. I left those out here; mounting the Docker socket into a container gives it control of the host.
 
 ## TODO
